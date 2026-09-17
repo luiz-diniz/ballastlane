@@ -1,6 +1,6 @@
 ﻿namespace UserLibrary.Domain.Interfaces
 {
-    internal interface IBookRepository
+    public interface IBookRepository
     {
 
     }

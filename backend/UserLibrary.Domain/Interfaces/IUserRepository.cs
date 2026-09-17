@@ -4,7 +4,7 @@ using System.Text;
 
 namespace UserLibrary.Domain.Interfaces
 {
-    internal interface IUserRepository
+    public interface IUserRepository
     {
     }
 }
