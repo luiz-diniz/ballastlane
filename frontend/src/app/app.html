@@ -1,0 +1,19 @@
+<header class="app-header">
+  <div class="app-header__inner">
+    <a class="brand" routerLink="/books">
+      <span class="brand__mark" aria-hidden="true">📚</span>
+      <span class="brand__name">User Library</span>
+    </a>
+
+    @if (isAuthenticated()) {
+      <nav class="app-nav">
+        <span class="app-nav__user">{{ currentUser()?.name }}</span>
+        <button type="button" class="button button--ghost" (click)="logout()">Sign out</button>
+      </nav>
+    }
+  </div>
+</header>
+
+<main class="app-main">
+  <router-outlet />
+</main>

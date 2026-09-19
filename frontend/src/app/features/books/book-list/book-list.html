@@ -1,0 +1,79 @@
+<section class="library">
+  <header class="library__header">
+    <div>
+      <h1 class="library__title">My library</h1>
+      <p class="library__summary">
+        {{ summary().total }} books · {{ summary().reading }} in progress · {{ summary().read }} finished
+      </p>
+    </div>
+
+    <a class="button" routerLink="/books/new">Add book</a>
+  </header>
+
+  @if (errorMessage()) {
+    <p class="alert alert--error" role="alert">{{ errorMessage() }}</p>
+  }
+
+  <div class="library__filters">
+    <label class="visually-hidden" for="search">Search by title or author</label>
+    <input
+      id="search"
+      type="search"
+      class="field__control library__search"
+      placeholder="Search by title or author"
+      [ngModel]="searchTerm()"
+      (ngModelChange)="searchTerm.set($event)"
+    />
+
+    <div class="library__tabs" role="group" aria-label="Filter by reading status">
+      @for (filter of statusFilters; track filter) {
+        <button
+          type="button"
+          class="library__tab"
+          [class.library__tab--active]="statusFilter() === filter"
+          (click)="statusFilter.set(filter)"
+        >
+          {{ filter === 'All' ? 'All' : statusLabels[filter] }}
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (loading()) {
+    <p class="library__placeholder">Loading your books…</p>
+  } @else if (books().length === 0) {
+    <div class="card library__placeholder">
+      <h2 class="library__placeholder-title">Your shelf is empty</h2>
+      <p>Add the first book you want to keep track of.</p>
+      <a class="button" routerLink="/books/new">Add book</a>
+    </div>
+  } @else if (visibleBooks().length === 0) {
+    <p class="library__placeholder">No book matches these filters.</p>
+  } @else {
+    <ul class="book-grid">
+      @for (book of visibleBooks(); track book.id) {
+        <li class="card book-card">
+          <div class="book-card__head">
+            <h2 class="book-card__title">{{ book.title }}</h2>
+            <span [class]="badgeClass(book.status)">{{ statusLabels[book.status] }}</span>
+          </div>
+
+          <p class="book-card__author">{{ book.author }}</p>
+          <p class="book-card__genre">{{ genreLabels[book.genre] }}</p>
+
+          <div class="book-card__actions">
+            <a class="button button--ghost" [routerLink]="['/books', book.id, 'edit']">Edit</a>
+            <button
+              type="button"
+              class="button button--danger"
+              [disabled]="deletingId() === book.id"
+              (click)="remove(book)"
+            >
+              {{ deletingId() === book.id ? 'Removing…' : 'Remove' }}
+            </button>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</section>

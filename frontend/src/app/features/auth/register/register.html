@@ -1,0 +1,65 @@
+<section class="auth">
+  <div class="card auth__card">
+    <h1 class="auth__title">Create your library</h1>
+    <p class="auth__subtitle">One account, one shelf — only yours.</p>
+
+    @if (errorMessage()) {
+      <p class="alert alert--error" role="alert">{{ errorMessage() }}</p>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label class="field__label" for="name">Name</label>
+        <input
+          id="name"
+          type="text"
+          class="field__control"
+          [class.field__control--invalid]="invalid('name')"
+          formControlName="name"
+          autocomplete="name"
+        />
+        @if (invalid('name')) {
+          <span class="field__error">Tell us your name.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="email">E-mail</label>
+        <input
+          id="email"
+          type="email"
+          class="field__control"
+          [class.field__control--invalid]="invalid('email')"
+          formControlName="email"
+          autocomplete="email"
+        />
+        @if (invalid('email')) {
+          <span class="field__error">Enter a valid e-mail address.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          class="field__control"
+          [class.field__control--invalid]="invalid('password')"
+          formControlName="password"
+          autocomplete="new-password"
+        />
+        @if (invalid('password')) {
+          <span class="field__error">
+            Use at least {{ passwordMinLength }} characters.
+          </span>
+        }
+      </div>
+
+      <button type="submit" class="button auth__submit" [disabled]="submitting()">
+        {{ submitting() ? 'Creating…' : 'Create account' }}
+      </button>
+    </form>
+
+    <p class="auth__switch">Already registered? <a routerLink="/login">Sign in</a></p>
+  </div>
+</section>

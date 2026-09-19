@@ -1,0 +1,54 @@
+<section class="auth">
+  <div class="card auth__card">
+    <h1 class="auth__title">Welcome back</h1>
+    <p class="auth__subtitle">Sign in to open your personal library.</p>
+
+    @if (errorMessage()) {
+      <p class="alert alert--error" role="alert">{{ errorMessage() }}</p>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label class="field__label" for="email">E-mail</label>
+        <input
+          id="email"
+          type="email"
+          class="field__control"
+          [class.field__control--invalid]="invalid('email')"
+          formControlName="email"
+          autocomplete="email"
+        />
+        @if (invalid('email')) {
+          <span class="field__error">Enter a valid e-mail address.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          class="field__control"
+          [class.field__control--invalid]="invalid('password')"
+          formControlName="password"
+          autocomplete="current-password"
+        />
+        @if (invalid('password')) {
+          <span class="field__error">Your password is required.</span>
+        }
+      </div>
+
+      <button type="submit" class="button auth__submit" [disabled]="submitting()">
+        {{ submitting() ? 'Signing in…' : 'Sign in' }}
+      </button>
+    </form>
+
+    <p class="auth__switch">
+      Don't have an account yet? <a routerLink="/register">Create one</a>
+    </p>
+
+    <p class="auth__demo">
+      Demo account: <strong>demo&#64;userlibrary.com</strong> / <strong>Demo&#64;12345</strong>
+    </p>
+  </div>
+</section>

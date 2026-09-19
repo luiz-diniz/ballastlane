@@ -1,0 +1,37 @@
+.auth {
+  display: flex;
+  justify-content: center;
+  padding-top: 2rem;
+}
+
+.auth__card {
+  width: 100%;
+  max-width: 26rem;
+}
+
+.auth__title {
+  font-size: 1.45rem;
+}
+
+.auth__subtitle {
+  margin: 0.35rem 0 1.4rem;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.auth__submit {
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+.auth__switch {
+  margin: 1.2rem 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.auth__switch a {
+  color: var(--accent);
+  font-weight: 600;
+}
