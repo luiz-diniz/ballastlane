@@ -1,46 +1,56 @@
-﻿namespace UserLibrary.Domain.Entities
+using System.Text.RegularExpressions;
+
+namespace UserLibrary.Domain.Entities
 {
     public class User
     {
-        public int Id { get; set; }
-        public string Name { get; set; }
-        public string Email { get; set; }
-        public string PasswordHash { get; set; }
+        public const int NameMaxLength = 150;
+        public const int EmailMaxLength = 320;
+
+        private static readonly Regex EmailPattern =
+            new(@"^[^@\s]+@[^@\s]+\.[^@\s]+$", RegexOptions.Compiled);
+
+        public int Id { get; private set; }
+        public string Name { get; private set; }
+        public string Email { get; private set; }
+        public string PasswordHash { get; private set; }
 
         public User(string name, string email, string passwordHash)
         {
             BaseValidation(name, email, passwordHash);
 
-            Name = name;
-            Email = email;
+            Name = name.Trim();
+            Email = email.Trim().ToLowerInvariant();
             PasswordHash = passwordHash;
         }
 
         public User(int id, string name, string email, string passwordHash)
+            : this(name, email, passwordHash)
         {
-            BaseValidation(name, email, passwordHash);
-
             if (id <= 0)
                 throw new ArgumentOutOfRangeException(nameof(id));
-            
+
             Id = id;
-            Name = name;
-            Email = email;
-            PasswordHash = passwordHash;
         }
 
-        private void BaseValidation(string name, string email, string passwordHash)
+        private static void BaseValidation(string name, string email, string passwordHash)
         {
-            if (string.IsNullOrEmpty(name))
+            if (string.IsNullOrWhiteSpace(name))
                 throw new ArgumentNullException(nameof(name));
 
-            if (string.IsNullOrEmpty(email))
+            if (string.IsNullOrWhiteSpace(email))
                 throw new ArgumentNullException(nameof(email));
 
-            if (string.IsNullOrEmpty(passwordHash))
+            if (string.IsNullOrWhiteSpace(passwordHash))
                 throw new ArgumentNullException(nameof(passwordHash));
+
+            if (name.Trim().Length > NameMaxLength)
+                throw new ArgumentException($"Name must be at most {NameMaxLength} characters long.", nameof(name));
+
+            var normalizedEmail = email.Trim();
+
+            if (normalizedEmail.Length > EmailMaxLength || !EmailPattern.IsMatch(normalizedEmail))
+                throw new ArgumentException("Email is not a valid e-mail address.", nameof(email));
         }
-
-
     }
 }

@@ -1,46 +1,71 @@
-﻿using UserLibrary.Domain.Entities.Enums;
+using System.Diagnostics.CodeAnalysis;
+using UserLibrary.Domain.Entities.Enums;
 
 namespace UserLibrary.Domain.Entities
 {
     public class Book
     {
-        public int? Id { get; set; }
-        public string Title { get; set; }
-        public string Author { get; set; }
-        public Genre Genre { get; set; }
-        public ReadingStatus Status { get; set; }
+        public const int TitleMaxLength = 200;
+        public const int AuthorMaxLength = 150;
 
-        public Book(string title, string author, Genre genre, ReadingStatus status)
+        public int Id { get; private set; }
+        public string Title { get; private set; }
+        public string Author { get; private set; }
+        public Genre Genre { get; private set; }
+        public ReadingStatus Status { get; private set; }
+        public int UserId { get; private set; }
+
+        public Book(string title, string author, Genre genre, ReadingStatus status, int userId)
         {
-            BaseValidation(title, author);
+            if (userId <= 0)
+                throw new ArgumentOutOfRangeException(nameof(userId));
 
-            Title = title;
-            Author = author;
-            Genre = genre;
-            Status = status;
+            UserId = userId;
+
+            SetValues(title, author, genre, status);
         }
 
-        public Book(int id, string title, string author, Genre genre, ReadingStatus status)
+        public Book(int id, string title, string author, Genre genre, ReadingStatus status, int userId)
+            : this(title, author, genre, status, userId)
         {
-            BaseValidation(title, author);
-
             if (id <= 0)
                 throw new ArgumentOutOfRangeException(nameof(id));
 
             Id = id;
-            Title = title;
-            Author = author;
-            Genre = genre;
-            Status = status;
         }
 
-        private void BaseValidation(string title, string author)
+        public void Update(string title, string author, Genre genre, ReadingStatus status)
         {
-            if (string.IsNullOrEmpty(title))
+            SetValues(title, author, genre, status);
+        }
+
+        public bool IsOwnedBy(int userId) => UserId == userId;
+
+        [MemberNotNull(nameof(Title), nameof(Author))]
+        private void SetValues(string title, string author, Genre genre, ReadingStatus status)
+        {
+            if (string.IsNullOrWhiteSpace(title))
                 throw new ArgumentNullException(nameof(title));
 
-            if (string.IsNullOrEmpty(author))
+            if (string.IsNullOrWhiteSpace(author))
                 throw new ArgumentNullException(nameof(author));
+
+            if (title.Trim().Length > TitleMaxLength)
+                throw new ArgumentException($"Title must be at most {TitleMaxLength} characters long.", nameof(title));
+
+            if (author.Trim().Length > AuthorMaxLength)
+                throw new ArgumentException($"Author must be at most {AuthorMaxLength} characters long.", nameof(author));
+
+            if (!Enum.IsDefined(genre))
+                throw new ArgumentOutOfRangeException(nameof(genre));
+
+            if (!Enum.IsDefined(status))
+                throw new ArgumentOutOfRangeException(nameof(status));
+
+            Title = title.Trim();
+            Author = author.Trim();
+            Genre = genre;
+            Status = status;
         }
     }
 }
