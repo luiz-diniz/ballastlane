@@ -1,0 +1,55 @@
+<header class="toolbar">
+  <h1>My tasks</h1>
+  <a class="primary" routerLink="/tasks/new" data-testid="new-task">New task</a>
+</header>
+
+@if (error()) {
+  <p class="error" role="alert" data-testid="task-error">{{ error() }}</p>
+}
+
+@if (loading()) {
+  <p class="muted" data-testid="loading">Loading…</p>
+} @else if (tasks().length === 0) {
+  <p class="muted" data-testid="empty-state">You have no tasks yet. Create your first one.</p>
+} @else {
+  <ul class="tasks" data-testid="task-list">
+    @for (task of tasks(); track task.id) {
+      <li class="task" [class.done]="task.status === TaskStatus.Done" [attr.data-task-id]="task.id">
+        <div class="details">
+          <span class="title" data-testid="task-title">{{ task.title }}</span>
+          @if (task.description) {
+            <span class="description">{{ task.description }}</span>
+          }
+          <span class="meta">
+            <span class="badge status-{{ task.status }}" data-testid="task-status">
+              {{ statusLabels[task.status] }}
+            </span>
+            @if (task.dueDate) {
+              <span class="due" data-testid="task-due">Due {{ task.dueDate | date: 'mediumDate' }}</span>
+            }
+          </span>
+        </div>
+
+        <div class="actions">
+          @if (task.status !== TaskStatus.Done) {
+            <button type="button" data-testid="finish-task" (click)="finish(task)">Finish</button>
+          }
+          <a [routerLink]="['/tasks', task.id, 'edit']" data-testid="edit-task">Edit</a>
+          <button type="button" class="danger" data-testid="delete-task" (click)="requestDelete(task)">
+            Delete
+          </button>
+        </div>
+      </li>
+    }
+  </ul>
+}
+
+@if (pendingDeletion(); as task) {
+  <app-confirm-dialog
+    title="Delete this task?"
+    [message]="'“' + task.title + '” will be permanently removed.'"
+    confirmLabel="Delete"
+    (confirmed)="confirmDelete()"
+    (cancelled)="cancelDelete()"
+  />
+}

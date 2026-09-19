@@ -1,0 +1,14 @@
+{
+  "name": "taskmanager-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Playwright end-to-end tests for the Task Manager sample.",
+  "scripts": {
+    "test": "node reset-db.mjs && playwright test",
+    "test:headed": "node reset-db.mjs && playwright test --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0"
+  }
+}

@@ -1,0 +1,33 @@
+<h1>{{ isEdit() ? 'Edit task' : 'New task' }}</h1>
+
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <label for="title">Title</label>
+  <input id="title" type="text" formControlName="title" data-testid="task-title-input" />
+  @if (form.controls.title.touched && form.controls.title.invalid) {
+    <p class="error" data-testid="title-error">A title is required.</p>
+  }
+
+  <label for="description">Description</label>
+  <textarea id="description" rows="4" formControlName="description" data-testid="task-description-input"></textarea>
+
+  <label for="status">Status</label>
+  <select id="status" formControlName="status" data-testid="task-status-input">
+    @for (status of statuses; track status) {
+      <option [value]="status">{{ statusLabels[status] }}</option>
+    }
+  </select>
+
+  <label for="dueDate">Due date</label>
+  <input id="dueDate" type="date" formControlName="dueDate" data-testid="task-due-input" />
+
+  @if (error()) {
+    <p class="error" role="alert" data-testid="form-error">{{ error() }}</p>
+  }
+
+  <div class="actions">
+    <button type="button" class="secondary" data-testid="cancel-task" (click)="cancel()">Cancel</button>
+    <button type="submit" data-testid="save-task" [disabled]="submitting()">
+      {{ submitting() ? 'Saving…' : 'Save' }}
+    </button>
+  </div>
+</form>

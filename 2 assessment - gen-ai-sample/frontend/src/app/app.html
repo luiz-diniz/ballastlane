@@ -1,0 +1,11 @@
+@if (auth.currentUser(); as user) {
+  <header class="app-header">
+    <span class="brand">Task Manager</span>
+    <span class="user" data-testid="current-user">{{ user.name }}</span>
+    <button type="button" data-testid="logout" (click)="logout()">Sign out</button>
+  </header>
+}
+
+<main class="app-main">
+  <router-outlet />
+</main>
