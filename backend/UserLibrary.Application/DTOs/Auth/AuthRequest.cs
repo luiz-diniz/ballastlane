@@ -1,12 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+using System.ComponentModel.DataAnnotations;
 
 namespace UserLibrary.Application.DTOs.Auth
 {
     public class AuthRequest
     {
-        public string Email { get; set; }
-        public string PasswordHash { get; set; }
+        [Required]
+        [EmailAddress]
+        [MaxLength(Domain.Entities.User.EmailMaxLength)]
+        public required string Email { get; set; }
+
+        [Required]
+        public required string Password { get; set; }
     }
 }

@@ -1,7 +1,7 @@
-﻿namespace UserLibrary.Application.DTOs.Auth
+namespace UserLibrary.Application.DTOs.Auth
 {
     public class AuthResponse
     {
-        public string JwtToken { get; set; }        
+        public required string JwtToken { get; set; }
     }
 }
