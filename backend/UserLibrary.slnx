@@ -1,6 +1,10 @@
 <Solution>
+  <Project Path="UserLibrary.Api.Tests/UserLibrary.Api.Tests.csproj" />
   <Project Path="UserLibrary.Api/UserLibrary.Api.csproj" />
+  <Project Path="UserLibrary.Application.Tests/UserLibrary.Application.Tests.csproj" />
   <Project Path="UserLibrary.Application/UserLibrary.Application.csproj" Id="c895e8b6-4c1a-43e4-b809-755f744924d3" />
+  <Project Path="UserLibrary.Domain.Tests/UserLibrary.Domain.Tests.csproj" />
   <Project Path="UserLibrary.Domain/UserLibrary.Domain.csproj" Id="68d22bd4-02ff-431e-9bba-ab259175baf3" />
+  <Project Path="UserLibrary.Infrastructure.Tests/UserLibrary.Infrastructure.Tests.csproj" />
   <Project Path="UserLibrary.Infrastructure/UserLibrary.Infrastructure.csproj" Id="707ee479-0afa-4771-bbc7-22a36a7aa635" />
 </Solution>
